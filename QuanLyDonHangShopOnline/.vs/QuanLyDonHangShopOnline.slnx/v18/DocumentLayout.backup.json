@@ -3,11 +3,23 @@
   "WorkspaceRootPath": "E:\\6551071039_NguyenTienHung_QuanLyDonHangShopOnline\\QuanLyDonHangShopOnline\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{54C80DD5-D4FA-4E8E-A277-ACA53C48862C}|QuanLyDonHangShopOnline\\QuanLyDonHangShopOnline.csproj|e:\\6551071039_nguyentienhung_quanlydonhangshoponline\\quanlydonhangshoponline\\quanlydonhangshoponline\\frmsanpham.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "AbsoluteMoniker": "D:0:0:{7964E2DD-1A17-A39A-BF5B-06A1E4BFE38D}|QuanLyDonHangShopOnline\\QuanLyDonHangShopOnline.csproj|e:\\6551071039_nguyentienhung_quanlydonhangshoponline\\quanlydonhangshoponline\\quanlydonhangshoponline\\frmtaodon.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7964E2DD-1A17-A39A-BF5B-06A1E4BFE38D}|QuanLyDonHangShopOnline\\QuanLyDonHangShopOnline.csproj|solutionrelative:quanlydonhangshoponline\\frmtaodon.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7964E2DD-1A17-A39A-BF5B-06A1E4BFE38D}|QuanLyDonHangShopOnline\\QuanLyDonHangShopOnline.csproj|e:\\6551071039_nguyentienhung_quanlydonhangshoponline\\quanlydonhangshoponline\\quanlydonhangshoponline\\models\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7964E2DD-1A17-A39A-BF5B-06A1E4BFE38D}|QuanLyDonHangShopOnline\\QuanLyDonHangShopOnline.csproj|solutionrelative:quanlydonhangshoponline\\models\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7964E2DD-1A17-A39A-BF5B-06A1E4BFE38D}|QuanLyDonHangShopOnline\\QuanLyDonHangShopOnline.csproj|E:\\6551071039_NguyenTienHung_QuanLyDonHangShopOnline\\QuanLyDonHangShopOnline\\quanlydonhangshoponline\\frmsanpham.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{7964E2DD-1A17-A39A-BF5B-06A1E4BFE38D}|QuanLyDonHangShopOnline\\QuanLyDonHangShopOnline.csproj|solutionrelative:quanlydonhangshoponline\\frmsanpham.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{54C80DD5-D4FA-4E8E-A277-ACA53C48862C}|QuanLyDonHangShopOnline\\QuanLyDonHangShopOnline.csproj|E:\\6551071039_NguyenTienHung_QuanLyDonHangShopOnline\\QuanLyDonHangShopOnline\\quanlydonhangshoponline\\frmsanpham.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{54C80DD5-D4FA-4E8E-A277-ACA53C48862C}|QuanLyDonHangShopOnline\\QuanLyDonHangShopOnline.csproj|solutionrelative:quanlydonhangshoponline\\frmsanpham.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{54C80DD5-D4FA-4E8E-A277-ACA53C48862C}|QuanLyDonHangShopOnline\\QuanLyDonHangShopOnline.csproj|e:\\6551071039_nguyentienhung_quanlydonhangshoponline\\quanlydonhangshoponline\\quanlydonhangshoponline\\frmdonhang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "AbsoluteMoniker": "D:0:0:{54C80DD5-D4FA-4E8E-A277-ACA53C48862C}|QuanLyDonHangShopOnline\\QuanLyDonHangShopOnline.csproj|E:\\6551071039_NguyenTienHung_QuanLyDonHangShopOnline\\QuanLyDonHangShopOnline\\quanlydonhangshoponline\\frmdonhang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{54C80DD5-D4FA-4E8E-A277-ACA53C48862C}|QuanLyDonHangShopOnline\\QuanLyDonHangShopOnline.csproj|solutionrelative:quanlydonhangshoponline\\frmdonhang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     }
   ],
@@ -17,37 +29,76 @@
       "VerticalTabListWidth": 256,
       "DocumentGroups": [
         {
-          "DockedWidth": 98,
+          "DockedWidth": 431,
           "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "frmTaoDon.cs",
+              "DocumentMoniker": "E:\\6551071039_NguyenTienHung_QuanLyDonHangShopOnline\\QuanLyDonHangShopOnline\\QuanLyDonHangShopOnline\\frmTaoDon.cs",
+              "RelativeDocumentMoniker": "QuanLyDonHangShopOnline\\frmTaoDon.cs",
+              "ToolTip": "E:\\6551071039_NguyenTienHung_QuanLyDonHangShopOnline\\QuanLyDonHangShopOnline\\QuanLyDonHangShopOnline\\frmTaoDon.cs",
+              "RelativeToolTip": "QuanLyDonHangShopOnline\\frmTaoDon.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-14T02:16:53.88Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "AppDbContext.cs",
+              "DocumentMoniker": "E:\\6551071039_NguyenTienHung_QuanLyDonHangShopOnline\\QuanLyDonHangShopOnline\\QuanLyDonHangShopOnline\\Models\\AppDbContext.cs",
+              "RelativeDocumentMoniker": "QuanLyDonHangShopOnline\\Models\\AppDbContext.cs",
+              "ToolTip": "E:\\6551071039_NguyenTienHung_QuanLyDonHangShopOnline\\QuanLyDonHangShopOnline\\QuanLyDonHangShopOnline\\Models\\AppDbContext.cs",
+              "RelativeToolTip": "QuanLyDonHangShopOnline\\Models\\AppDbContext.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAADwvwkAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-14T02:16:12.783Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
               "Title": "frmSanPham.cs [Design]",
               "DocumentMoniker": "E:\\6551071039_NguyenTienHung_QuanLyDonHangShopOnline\\QuanLyDonHangShopOnline\\QuanLyDonHangShopOnline\\frmSanPham.cs",
               "RelativeDocumentMoniker": "QuanLyDonHangShopOnline\\frmSanPham.cs",
               "ToolTip": "E:\\6551071039_NguyenTienHung_QuanLyDonHangShopOnline\\QuanLyDonHangShopOnline\\QuanLyDonHangShopOnline\\frmSanPham.cs [Design]",
               "RelativeToolTip": "QuanLyDonHangShopOnline\\frmSanPham.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T07:46:44.422Z",
-              "EditorCaption": " [Design]"
+              "WhenOpened": "2026-12-14T01:24:05.45Z",
+              "EditorCaption": " [Design]",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 3,
+              "Title": "frmSanPham.cs [Design]",
+              "DocumentMoniker": "E:\\6551071039_NguyenTienHung_QuanLyDonHangShopOnline\\QuanLyDonHangShopOnline\\QuanLyDonHangShopOnline\\frmSanPham.cs",
+              "RelativeDocumentMoniker": "QuanLyDonHangShopOnline\\frmSanPham.cs",
+              "ToolTip": "E:\\6551071039_NguyenTienHung_QuanLyDonHangShopOnline\\QuanLyDonHangShopOnline\\QuanLyDonHangShopOnline\\frmSanPham.cs [Design]",
+              "RelativeToolTip": "QuanLyDonHangShopOnline\\frmSanPham.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-13T07:46:44.422Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
               "Title": "frmDonHang.cs [Design]",
               "DocumentMoniker": "E:\\6551071039_NguyenTienHung_QuanLyDonHangShopOnline\\QuanLyDonHangShopOnline\\QuanLyDonHangShopOnline\\frmDonHang.cs",
               "RelativeDocumentMoniker": "QuanLyDonHangShopOnline\\frmDonHang.cs",
               "ToolTip": "E:\\6551071039_NguyenTienHung_QuanLyDonHangShopOnline\\QuanLyDonHangShopOnline\\QuanLyDonHangShopOnline\\frmDonHang.cs [Design]",
               "RelativeToolTip": "QuanLyDonHangShopOnline\\frmDonHang.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T07:46:41.008Z",
-              "EditorCaption": " [Design]"
+              "WhenOpened": "2026-12-13T07:46:41.008Z"
             }
           ]
         },
         {
-          "DockedWidth": 585,
+          "DockedWidth": 302,
           "SelectedChildIndex": -1,
           "Children": [
             {

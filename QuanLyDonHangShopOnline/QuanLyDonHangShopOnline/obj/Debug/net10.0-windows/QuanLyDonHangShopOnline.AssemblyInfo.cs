@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("QuanLyDonHangShopOnline")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+57b1578f1a1dafa1ad6df65c8367ed3e1b496afa")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6134bbdcfb78123d7628a6cdf1d92e188bd38891")]
 [assembly: System.Reflection.AssemblyProductAttribute("QuanLyDonHangShopOnline")]
 [assembly: System.Reflection.AssemblyTitleAttribute("QuanLyDonHangShopOnline")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -1,6 +1,8 @@
+using Microsoft.EntityFrameworkCore;
+
 namespace QuanLyDonHangShopOnline;
 
-// QUẢN LÝ SẢN PHẨM (Thêm / Sửa / Xóa / Tìm kiếm)
+// QUẢN LÝ SẢN PHẨM (Thêm / Sửa / Xóa / Tìm kiếm) - dữ liệu lấy từ SQL Server qua EF Core
 public partial class frmSanPham : Form
 {
     public frmSanPham()
@@ -13,8 +15,13 @@ public partial class frmSanPham : Form
     void Reload()
     {
         var kw = txtTim.Text.Trim().ToLower();
-        dgvSanPham.DataSource = DataStore.SanPhams
-            .Where(s => s.TenSP.ToLower().Contains(kw) || s.DanhMuc.ToLower().Contains(kw)).ToList();
+        UI.Run(() =>
+        {
+            using var db = new AppDbContext();
+            dgvSanPham.DataSource = db.SanPhams.AsNoTracking()
+                .Where(s => s.TenSP.ToLower().Contains(kw) || s.DanhMuc.ToLower().Contains(kw))
+                .OrderBy(s => s.MaSP).ToList();
+        });
         UI.Cols(dgvSanPham, ("MaSP", "Mã SP", null), ("TenSP", "Tên sản phẩm", null),
             ("DanhMuc", "Danh mục", null), ("DonGia", "Đơn giá", "N0"), ("TonKho", "Tồn kho", null));
     }
@@ -51,33 +58,53 @@ public partial class frmSanPham : Form
     private void btnThem_Click(object? sender, EventArgs e)
     {
         if (!HopLe()) return;
-        DataStore.SanPhams.Add(new SanPham
+        bool ok = UI.Run(() =>
         {
-            MaSP = DataStore.NextSP++,
-            TenSP = txtTenSP.Text.Trim(),
-            DanhMuc = cboDanhMuc.Text.Trim(),
-            DonGia = numDonGia.Value,
-            TonKho = (int)numTonKho.Value
+            using var db = new AppDbContext();
+            db.SanPhams.Add(new SanPham
+            {
+                TenSP = txtTenSP.Text.Trim(),
+                DanhMuc = cboDanhMuc.Text.Trim(),
+                DonGia = numDonGia.Value,
+                TonKho = (int)numTonKho.Value
+            });
+            db.SaveChanges();
         });
+        if (!ok) return;
         Reload(); Clear();
     }
 
     private void btnSua_Click(object? sender, EventArgs e)
     {
-        if (dgvSanPham.CurrentRow?.DataBoundItem is not SanPham sp) { MessageBox.Show("Hãy chọn sản phẩm cần sửa!"); return; }
+        if (dgvSanPham.CurrentRow?.DataBoundItem is not SanPham chon) { MessageBox.Show("Hãy chọn sản phẩm cần sửa!"); return; }
         if (!HopLe()) return;
-        sp.TenSP = txtTenSP.Text.Trim();
-        sp.DanhMuc = cboDanhMuc.Text.Trim();
-        sp.DonGia = numDonGia.Value;
-        sp.TonKho = (int)numTonKho.Value;
-        Reload();
+        bool ok = UI.Run(() =>
+        {
+            using var db = new AppDbContext();
+            var sp = db.SanPhams.Find(chon.MaSP);
+            if (sp == null) { MessageBox.Show("Sản phẩm không còn tồn tại!"); return; }
+            sp.TenSP = txtTenSP.Text.Trim();
+            sp.DanhMuc = cboDanhMuc.Text.Trim();
+            sp.DonGia = numDonGia.Value;
+            sp.TonKho = (int)numTonKho.Value;
+            db.SaveChanges();
+        });
+        if (ok) Reload();
     }
 
     private void btnXoa_Click(object? sender, EventArgs e)
     {
-        if (dgvSanPham.CurrentRow?.DataBoundItem is not SanPham sp) { MessageBox.Show("Hãy chọn sản phẩm cần xóa!"); return; }
-        if (MessageBox.Show($"Xóa sản phẩm '{sp.TenSP}'?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
-        DataStore.SanPhams.Remove(sp);
+        if (dgvSanPham.CurrentRow?.DataBoundItem is not SanPham chon) { MessageBox.Show("Hãy chọn sản phẩm cần xóa!"); return; }
+        if (MessageBox.Show($"Xóa sản phẩm '{chon.TenSP}'?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+        bool ok = UI.Run(() =>
+        {
+            using var db = new AppDbContext();
+            var sp = db.SanPhams.Find(chon.MaSP);
+            if (sp == null) return;
+            db.SanPhams.Remove(sp);
+            db.SaveChanges();
+        }, "Không thể xóa: sản phẩm này đã nằm trong đơn hàng.");
+        if (!ok) return;
         Reload(); Clear();
     }
 

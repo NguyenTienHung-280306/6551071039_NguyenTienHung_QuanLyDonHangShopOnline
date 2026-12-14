@@ -1,8 +1,9 @@
+using Microsoft.EntityFrameworkCore;
 using System.ComponentModel;
 
 namespace QuanLyDonHangShopOnline;
 
-// TẠO ĐƠN HÀNG MỚI (thông tin khách + giỏ hàng)
+// TẠO ĐƠN HÀNG MỚI (thông tin khách + giỏ hàng) - lưu vào SQL Server qua EF Core
 public partial class frmTaoDon : Form
 {
     readonly BindingList<ChiTietDon> gio = new();   // giỏ hàng tạm
@@ -10,8 +11,16 @@ public partial class frmTaoDon : Form
     public frmTaoDon()
     {
         InitializeComponent();
-        cboSanPham.DataSource = DataStore.SanPhams.Where(s => s.TonKho > 0).ToList();
+
+        UI.Run(() =>
+        {
+            using var db = new AppDbContext();
+            cboSanPham.DataSource = db.SanPhams.AsNoTracking()
+                .Where(s => s.TonKho > 0).OrderBy(s => s.TenSP).ToList();
+        });
+
         dgvGioHang.DataSource = gio;
+        UI.Hide(dgvGioHang, "MaDon");
         UI.Cols(dgvGioHang, ("MaSP", "Mã SP", null), ("TenSP", "Sản phẩm", null), ("DonGia", "Đơn giá", "N0"),
             ("SoLuong", "Số lượng", null), ("ThanhTien", "Thành tiền", "N0"));
         CapNhatTong();
@@ -54,24 +63,42 @@ public partial class frmTaoDon : Form
         { MessageBox.Show("Số điện thoại không hợp lệ!"); txtSDT.Focus(); return; }
         if (gio.Count == 0) { MessageBox.Show("Giỏ hàng đang trống!"); return; }
 
-        var don = new DonHang
+        string? loi = null;
+        int maDon = 0;
+        bool ok = UI.Run(() =>
         {
-            MaDon = DataStore.NextDon++,
-            NgayDat = DateTime.Now,
-            TenKhach = txtHoTen.Text.Trim(),
-            SDT = txtSDT.Text.Trim(),
-            DiaChi = txtDiaChi.Text.Trim(),
-            TrangThai = "Chờ xác nhận",
-            ChiTiet = gio.ToList()
-        };
-        // Trừ tồn kho
-        foreach (var ct in don.ChiTiet)
-        {
-            var sp = DataStore.SanPhams.FirstOrDefault(x => x.MaSP == ct.MaSP);
-            if (sp != null) sp.TonKho -= ct.SoLuong;
-        }
-        DataStore.DonHangs.Insert(0, don);
-        MessageBox.Show($"Đã tạo đơn hàng #{don.MaDon} thành công!", "Thông báo");
+            using var db = new AppDbContext();
+
+            // Kiểm tra lại tồn kho thực tế trong CSDL rồi trừ kho
+            foreach (var ct in gio)
+            {
+                var sp = db.SanPhams.Find(ct.MaSP);
+                if (sp == null) { loi = $"Sản phẩm '{ct.TenSP}' không còn tồn tại!"; return; }
+                if (sp.TonKho < ct.SoLuong) { loi = $"Sản phẩm '{sp.TenSP}' chỉ còn {sp.TonKho} trong kho!"; return; }
+                sp.TonKho -= ct.SoLuong;
+            }
+
+            var don = new DonHang
+            {
+                NgayDat = DateTime.Now,
+                TenKhach = txtHoTen.Text.Trim(),
+                SDT = txtSDT.Text.Trim(),
+                DiaChi = txtDiaChi.Text.Trim(),
+                TrangThai = "Chờ xác nhận",
+                ChiTiet = gio.Select(c => new ChiTietDon
+                {
+                    MaSP = c.MaSP, TenSP = c.TenSP, DonGia = c.DonGia, SoLuong = c.SoLuong
+                }).ToList()
+            };
+            db.DonHangs.Add(don);
+            db.SaveChanges();   // lưu đơn + chi tiết + trừ kho trong cùng một giao dịch
+            maDon = don.MaDon;
+        });
+
+        if (!ok) return;
+        if (loi != null) { MessageBox.Show(loi); return; }
+
+        MessageBox.Show($"Đã tạo đơn hàng #{maDon} thành công!", "Thông báo");
         DialogResult = DialogResult.OK;
         Close();
     }
